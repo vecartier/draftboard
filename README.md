@@ -52,7 +52,7 @@ Notes, connectors and sections (to group things) sit alongside the mode's own to
 ## Working with Claude
 
 - **Iterate** by asking in the chat ("make Pay sticky", "add an error state"), or leave comments on the board and send them to Claude. Claude makes the change and replies on the thread. Every Claude change is one ⌘Z.
-- **Share** from the board's Share menu. People you share with can view it; only you change it.
+- **Share** from the board's Share menu. People you share with can view it; only you (and anyone you give edit access) can change it.
 - **Build** by pasting the board's link into Claude Code in your project ("build this"). Claude reads the screens, copy, flows, notes and comments.
 
 ## How it works
