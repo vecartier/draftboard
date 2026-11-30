@@ -1458,6 +1458,18 @@ button:focus:not(:focus-visible) { outline: none; }
 .action-button svg { width: 15px; height: 15px; }
 .bento .inspector .inline-options .action-button:hover, .action-button:hover { background: rgba(44, 47, 51, 0.05); }
 .bento .inspector .inline-options .action-button.selected, .action-button.selected { background: var(--pick-bg); color: var(--pick-fg); border-color: transparent; }
+
+/* First empty board: a few tips in the middle of the paper. */
+.first-run { position: absolute; inset: 0; display: grid; place-items: center; z-index: 7; pointer-events: none; padding: 16px; }
+.first-run-card { pointer-events: auto; width: min(360px, 100%); padding: 18px 18px 14px; gap: 10px; }
+.first-run-title { font-size: 15px; font-weight: 600; color: var(--text); }
+.first-run-list { margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.45; color: var(--text-secondary); }
+.first-run-list li::marker { color: var(--selection); }
+.first-run-done {
+  align-self: flex-end; border: none; border-radius: 999px; padding: 7px 14px; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 600; background: var(--pick-bg); color: var(--pick-fg);
+}
+.first-run-done:hover { background: var(--pick-bg-hover); }
 /* ---------- Responsive bento ----------
    Loaded after styles.css. Three sizes:
    - Wide (≥ 1200): Layers open on the left, cards on the right, tools centred at the bottom.

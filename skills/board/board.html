@@ -5,7 +5,7 @@
 DRAFTBOARD BOARD, for Claude. This artifact is one Draftboard board. Read and change it with the ArtifactData tool
 on this artifact's URL, as the person:
 - Read: action "get", collection "board", doc_id "handoff.{{BOARD_ID}}". It has name, updated, outline (readable summary),
-  parts, json (start of the hand-off JSON, format draftboard.handoff/1; if parts > 1 append the "json" of docs
+  parts, json (start of the hand-off JSON, format draftboard.handoff/1; if parts > 1 append the "v" of docs
   "handoff.{{BOARD_ID}}~1" … "~<parts-1>" in order) and png {assetId} (see it with the Artifact tool: action "read", path = assetId).
 - Draft into it: action "set", collection "inbox", any new doc_id, data {"draft": <draft JSON>, "mode": "merge"|"append"|"replace"}.
   A draft has "frames" (wireframe screens), "flowchart" (steps and connections, laid out automatically), or both.
