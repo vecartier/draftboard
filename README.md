@@ -38,20 +38,22 @@ Other ways in:
 | `/draftboard:board open my Checkout board` | Finds an older board by name and picks up where you left off. |
 | `/draftboard:build <link or name>` | Builds the board into your project, in its own stack and components. |
 
-## Modes
+## Tools
 
-Switch with the icons at the top of the board (hover for the name).
+One tool bar at the bottom of the board holds everything, no modes to switch:
 
-- **Wireframe**: phone, tablet and desktop frames, UI components, icons, shapes, images and text.
-- **Flowchart**: process, decision, start/end, input/output, document and database shapes, joined by connectors that stick to shapes, re-route as you move things and carry labels like Yes and No. Tab adds the next step.
-- **Draw**: pen, pencil, marker and highlighter with an eraser, one drawing layer per board, and freeform canvases. Works with Apple Pencil on iPad.
-- **Mood board**: boards with a title and notes, picture cards with a title and caption in a grid you reorder by dragging, bulk add, paste or drop images, and circle or box highlights.
+- **Select and Hand** (V, H).
+- **Frame**: canvases, phone, tablet and desktop devices, and sections to group things.
+- **Shape**: rectangles, ellipses, lines, flowchart shapes (process, decision, start/end, input/output, document, database) and connectors that stick to shapes, re-route as you move things and carry labels like Yes and No. Pull a connector from the dots on any shape.
+- **Image** and **Text**.
+- **Draw**: pen, pencil, marker and highlighter with an eraser. Works with Apple Pencil on iPad.
+- **Insert**: notes, UI components and icons.
 
-Notes, connectors and sections (to group things) sit alongside the mode's own tools. Images can be cropped and resized.
+Pictures can carry a title and a comment (the Notes switch), and right-click "Tidy into Section" lays them out as a mood board. Images can be cropped and resized.
 
 ## Working with Claude
 
-- **Iterate** by asking in the chat ("make Pay sticky", "add an error state"), or leave comments on the board and send them to Claude. Claude makes the change and replies on the thread. Every Claude change is one ⌘Z.
+- **Iterate** by asking in the chat ("make Pay sticky", "add an error state"), or leave Claude comments on the board: they stay pinned to the item they are about. Claude makes the change and replies on the thread. Every Claude change is one ⌘Z.
 - **Share** from the board's Share menu. People you share with can view it; only you (and anyone you give edit access) can change it.
 - **Build** by pasting the board's link into Claude Code in your project ("build this"). Claude reads the screens, copy, flows, notes and comments.
 
