@@ -149,7 +149,7 @@ html, body, #root {
 
 button { -webkit-tap-highlight-color: transparent; }
 
-:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--selection, var(--accent)); outline-offset: 2px; }
 button:focus:not(:focus-visible) { outline: none; }
 
 @keyframes pop-in {
@@ -679,7 +679,8 @@ button:focus:not(:focus-visible) { outline: none; }
 }
 .layer-disclosure svg, .layer-toggles svg, .layer-icon svg { width: 12px; height: 12px; }
 .layer-icon { color: var(--muted); display: grid; place-items: center; }
-.layer-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.layer-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: none; background: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: inherit; }
+.layer-name:focus-visible { outline-offset: -1px; border-radius: 4px; }
 /* Figma-style structure: screens and other top-level layers read as headings, with a little air between them;
    what's inside a screen is indented under it and quieter. */
 .layer-list > li + li { margin-top: 4px; }
@@ -688,7 +689,7 @@ button:focus:not(:focus-visible) { outline: none; }
 .layer-list ul .layer-row.selected .layer-name { color: var(--text); }
 .layer-name-input { flex: 1; min-width: 0; font: inherit; font-size: 12px; padding: 2px 4px; border: 1px solid var(--accent); border-radius: 6px; }
 .layer-toggles { display: flex; gap: 2px; visibility: hidden; }
-.layer-row:hover .layer-toggles, .layer-toggles.pinned { visibility: visible; }
+.layer-row:hover .layer-toggles, .layer-row:focus-within .layer-toggles, .layer-toggles.pinned { visibility: visible; }
 .layer-toggles button:hover { background: rgba(0, 0, 0, 0.06); color: var(--text); }
 .layer-toggles button.on { color: var(--text); }
 .layer-tip { margin: 6px 12px 0; font-size: 11px; }
@@ -736,7 +737,7 @@ button:focus:not(:focus-visible) { outline: none; }
   /* A button's text takes the system's button colour (white in dark mode) unless set. */
   color: var(--text);
 }
-.layers-toggle:focus-visible { background: var(--hover); }
+.layers-toggle:focus-visible { outline: 2px solid var(--selection, var(--accent)); outline-offset: -2px; }
 .layers-toggle svg { width: 14px; height: 14px; color: var(--muted); }
 .layers-toggle:hover { background: none; }
 .layers-toggle:hover h2, .layers-toggle:hover svg { color: var(--text); }
@@ -790,7 +791,7 @@ button:focus:not(:focus-visible) { outline: none; }
   display: flex; flex-direction: column; padding-bottom: 8px; animation: slide-in-right var(--dur-slow) var(--ease-out);
 }
 .version-save { display: flex; gap: 6px; padding: 4px 12px 8px; }
-.version-save .search { flex: 1; width: auto; margin: 0; }
+.version-save .search { flex: 1; width: auto; min-width: 0; margin: 0; }
 .version-button {
   border: 1px solid var(--border); background: var(--surface-sunken); color: var(--text); font: inherit; font-size: 13px; font-weight: 500;
   padding: 7px 12px; border-radius: var(--radius-pill); cursor: pointer; white-space: nowrap;
@@ -963,7 +964,7 @@ button:focus:not(:focus-visible) { outline: none; }
 .bento .bottom-dock .tools-card .tiles { align-items: center; }
 .bento .bottom-dock .tools-card .separator { height: 20px; margin: 0 4px; }
 /* The picked mode shows by its soft fill alone, no ring around it. */
-.bento .tile:focus, .bento .tile:focus-visible { outline: none; }
+.bento .tile:focus:not(:focus-visible) { outline: none; }
 .size-list { max-height: 280px; min-width: 120px; }
 /* In a card the style controls wrap onto as many rows as they need, never past its edge. */
 .bento .options-card .style-bar { display: flex; flex-wrap: wrap; width: 100%; }
@@ -1001,7 +1002,7 @@ button:focus:not(:focus-visible) { outline: none; }
 /* Cards on the right ease in from the right edge, and back out. */
 @keyframes card-in { from { opacity: 0; transform: translateX(10px) scale(0.98); } to { opacity: 1; transform: none; } }
 @keyframes card-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(10px) scale(0.98); } }
-.bento .side-stack .card { animation: card-in 240ms var(--spring) both; transform-origin: top right; }
+.bento .side-stack .card { animation: card-in 240ms var(--spring) backwards; transform-origin: top right; }
 .bento .side-stack .presence[data-state="closed"] > .card { animation: card-out 170ms var(--ease-out) forwards; pointer-events: none; }
 .bento .panel.layers-panel { transition: width var(--dur-slow) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
 
@@ -1357,6 +1358,10 @@ html, body, #root { background: #f7f5ef; }
 .bento .zoom-corner .icon-button svg { width: 16px; height: 16px; }
 .bento .zoom-corner .zoom-button { height: 28px; font-size: 12px; padding: 0 6px; }
 @media (max-width: 600px) { .bento .zoom-corner { top: var(--top-inset); bottom: auto; } }
+@media (min-width: 601px) {
+  .bento .zoom-corner .menu { top: auto; bottom: calc(100% + var(--menu-gap) + 3px); transform-origin: bottom right; animation-name: pop-in-up; }
+  .bento .zoom-corner .presence[data-state="closed"] > .menu { animation-name: pop-out-up; }
+}
 .bento .top-right .toolbar { height: 34px; padding: 3px; }
 .bento .top-right .icon-button { width: 28px; height: 28px; }
 .bento .top-right .icon-button svg { width: 16px; height: 16px; }
@@ -1414,7 +1419,14 @@ html, body, #root { background: #f7f5ef; }
 @media (max-width: 600px) {
   .bento { --top-inset: max(12px, env(safe-area-inset-top)); }
   .bento .zoom-corner { right: var(--gutter); }
+  .bento:has(.file-actions) .zoom-corner { right: calc(var(--gutter) + 34px + 8px); }
 }
+
+/* A card taller than its room scrolls inside. Its menus are placed on the window (ui/Menu.tsx), so they aren't cut off. */
+.bento .side-stack > .presence { display: flex; flex-direction: column; min-height: 0; }
+.bento .side-stack .options-card { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+/* One row each: inline, they'd stretch the menu to the length of all of them in a line. */
+.bento .inspector .menu-item { display: flex; }
 /* ---------- Responsive bento ----------
    Loaded after styles.css. Three sizes:
    - Wide (≥ 1200): Layers open on the left, cards on the right, tools centred at the bottom.
@@ -1451,7 +1463,7 @@ html, body, #root { background: #f7f5ef; }
 
   .bento .screen .panel.layers-panel, .bento .panel.layers-panel, .screen.bento .panel.layers-panel {
     top: var(--top-inset); left: var(--gutter); z-index: 9;
-    width: min(280px, calc(100vw - 2 * var(--gutter) - 96px)); max-height: min(60vh, calc(100% - var(--row2) - var(--bar) - 40px));
+    width: min(280px, calc(100vw - 2 * var(--gutter) - 138px)); max-height: min(60vh, calc(100% - var(--row2) - var(--bar) - 40px));
   }
   .screen.bento .panel.layers-panel.collapsed { width: auto; }
 
@@ -1476,8 +1488,7 @@ html, body, #root { background: #f7f5ef; }
   }
   /* Long lists (devices, components, icons) scroll inside their card, with no bar showing; style cards keep their
      natural height so their menus are never cut off. */
-  .bento .side-stack { max-height: none; }
-  .bento .side-stack .card { flex: none; animation-name: sheet-in; transform-origin: bottom center; }
+  .bento .side-stack .card { animation-name: sheet-in; transform-origin: bottom center; }
   .bento .side-stack .card.scrolls { max-height: min(46vh, calc(100vh - var(--row2) - var(--bar) * 2 - 40px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
   .bento .side-stack .card::-webkit-scrollbar { display: none; }
   .bento .side-stack .presence[data-state="closed"] > .card { animation-name: sheet-out; }
@@ -1519,13 +1530,25 @@ html, body, #root { background: #f7f5ef; }
    the containers that place them, so everything still lines up on the same grid. */
 @media (pointer: coarse) and (min-width: 601px) {
   .bento { --ui: 1.2; --cards-top: calc(var(--top-inset) + var(--bar) * var(--ui) + 14px); }
-  .bento .top-bar > *, .bento .bottom-dock > *, .bento .side-stack > * { zoom: var(--ui); }
+  .bento .top-bar > *, .bento .bottom-dock > *, .bento .side-stack > *, .bento .zoom-corner > * { zoom: var(--ui); }
   .bento .top-bar { height: auto; }
   .bento .side-stack { width: calc(264px * var(--ui)); max-height: calc(100% - var(--cards-top) - var(--bar) * var(--ui) - 40px); }
   .bento .bottom-dock { max-height: calc(100% - var(--cards-top) - 16px); }
   /* Layers and comments are placed and sized in their own lengths, which zoom scales too: divide first. */
   .screen.bento .panel.layers-panel { zoom: var(--ui); }
-  .screen.bento .panel.layers-panel { top: calc(var(--cards-top) / var(--ui)); left: calc(16px / var(--ui)); max-height: calc((100% - var(--cards-top) - var(--bar) * var(--ui) - 40px) / var(--ui)); }
+  .screen.bento .panel.layers-panel { top: calc(var(--top-inset) / var(--ui)); left: calc(16px / var(--ui)); max-height: calc((100% - var(--top-inset) - var(--bar) * var(--ui) - 40px) / var(--ui)); }
+}
+/* Fingers: colours are bigger, and the small buttons answer to a touch a little outside what's drawn. */
+@media (pointer: coarse) {
+  .bento .quick-swatches { gap: 8px; }
+  .bento .inspector .swatch { position: relative; width: 24px; height: 24px; }
+  .bento .inspector .swatch::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+  .bento .zoom-corner .icon-button, .bento .zoom-corner .zoom-button, .bento .top-right .icon-button { position: relative; }
+  .bento .zoom-corner .icon-button::before, .bento .zoom-corner .zoom-button::before, .bento .top-right .icon-button::before { content: ''; position: absolute; inset: -8px 0; }
+  .bento .zoom-corner .icon-button, .bento .top-right .icon-button { width: 34px; }
+}
+@media (pointer: coarse) and (min-width: 601px) {
+  .bento .inspector .swatch { width: 20px; height: 20px; }
 }
 /* Big iPads held sideways (iPad Pro 13" landscape) have the room for a little more. */
 @media (pointer: coarse) and (min-width: 1100px) {
