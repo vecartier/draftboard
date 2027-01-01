@@ -19,15 +19,34 @@ test('/draftboard publishes the board itself, with no model turn', async ($, on)
     expect(ran.text).toBe('Untitled board is open beside the chat: https://claude.ai/artifact/BOARD1')
   }
   expect((published[0] as { tool: string }).tool).toBe('Artifact')
+  expect((published[0] as { capabilities: { comments?: unknown } }).capabilities.comments).toEqual({ customAnchors: true })
   expect(prompts).toEqual([])
 })
 
 test('a request goes to the board skill', async ($, on) => {
   let skill = 0
+  on('session.info', () => ({ value: { scratchpadDir: '/tmp/scratch', transcriptPath: '' } }))
+  on('process.run', () => ({ value: { exitCode: 0, stdout: 'current\n', stderr: '', isStdoutTruncated: false, isStderrTruncated: false } }))
   on('command.run', () => { skill += 1; return { text: 'skill' } })
   const ran = await $.command.run({ command: 'draftboard', args: 'add a settings screen to Checkout' } as Parameters<typeof $.command.run>[0])
   expect(ran.text).toBe('skill')
   expect(skill).toBe(1)
+})
+
+test('a first request sets the engine up before the skill runs', async ($, on) => {
+  const order: string[] = []
+  on('session.info', () => ({ value: { scratchpadDir: '/tmp/scratch', transcriptPath: '' } }))
+  on('process.run', (_: unknown, e: { readonly argv: readonly string[] }) => {
+    const mode = String(e.argv[2])
+    order.push(mode)
+    const stdout = mode === 'check' ? 'needed\n' : mode === 'copy' ? 'files /tmp/scratch/draftboard-engine-1 0.9.25 -\n' : 'recorded\n'
+    return { value: { exitCode: 0, stdout, stderr: '', isStdoutTruncated: false, isStderrTruncated: false } }
+  })
+  on('tool.call', () => { order.push('publish'); return { result: {}, text: 'Published at https://claude.ai/artifact/ENGINE3 (Version 1)' } })
+  on('command.run', () => { order.push('skill'); return { text: 'skill' } })
+  const ran = await $.command.run({ command: 'draftboard:board', args: 'a checkout flow' } as Parameters<typeof $.command.run>[0])
+  expect(ran.text).toBe('skill')
+  expect(order).toEqual(['check', 'copy', 'publish', 'record', 'skill'])
 })
 
 test('a missing engine is published by the command itself, with no model turn', async ($, on) => {

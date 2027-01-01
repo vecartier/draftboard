@@ -2,6 +2,7 @@
 # Helps set up the person's private engine artifact without Claude (used by the plugin's /draftboard command).
 # Usage: engine-files.sh copy <folder>      prints "files <folder>/engine <version> <current engine url or ->"
 #        engine-files.sh record <url> <version>   writes ~/.claude/draftboard/engine.json, prints "recorded"
+#        engine-files.sh check     prints "current" when the recorded engine is this version or newer, else "needed"
 #        engine-files.sh hash      prints "hash <version> <first 32 hex of draftboard.js sha256>"
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -21,6 +22,12 @@ case "${1:-}" in
   record)
     [ -n "${2:-}" ] && [ -n "${3:-}" ] || { echo "error Give the url and version."; exit 1; }
     mkdir -p "$(dirname "$RECORD")" && printf '{"url": "%s", "version": "%s"}\n' "$2" "$3" > "$RECORD" && echo "recorded"
+    ;;
+  check)
+    WANT="$(tr -d '[:space:]' < "$HERE/engine/VERSION")"
+    HAVE=""
+    [ -f "$RECORD" ] && grep -q '"url"[^"]*"[^"]' "$RECORD" && HAVE="$(sed -n 's/.*"version"[^"]*"\([^"]*\)".*/\1/p' "$RECORD")"
+    [ -n "$HAVE" ] && [ "$(printf '%s\n%s\n' "$WANT" "$HAVE" | sort -V | tail -1)" = "$HAVE" ] && echo "current" || echo "needed"
     ;;
   hash)
     SUM="$( (sha256sum "$HERE/engine/draftboard.js" 2>/dev/null || shasum -a 256 "$HERE/engine/draftboard.js") | cut -c1-32)"

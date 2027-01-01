@@ -11,6 +11,7 @@ const CAPABILITIES = {
   user: {},
   assets: {},
   downloads: true,
+  comments: { customAnchors: true },
 }
 
 /** Hands the rest to Claude, once the command has returned (a command can't start a turn while it runs). */
@@ -53,8 +54,19 @@ export const register: Register = (on) => {
     if (!['draftboard', 'board', 'draftboard:board'].includes(e.command)) return next(e)
     const request = (e.args ?? '').trim()
     // Only a blank board is made here. A request may be about an existing board ("add a screen to Checkout"),
-    // which takes Claude to tell apart, so the skill handles every request.
-    if (request) return next(e)
+    // which takes Claude to tell apart, so the skill handles every request. The editor is set up first when it's
+    // missing or old: the skill can do that too, but Claude then has to read all of it, which is slow.
+    if (request) {
+      const { scratchpadDir } = await $.session.info()
+      if (scratchpadDir) {
+        const check = await $.process.run(['bash', `${$.plugin.root}/skills/board/engine-files.sh`, 'check'], { timeoutMs: 10_000 })
+        if (check.stdout.trim() === 'needed') {
+          $.ui.status('Draftboard: setting up your editor (once)…')
+          try { await setUpEngine($, scratchpadDir) } finally { $.ui.status(undefined) }
+        }
+      }
+      return next(e)
+    }
     const viaSkill = (why: string) => {
       askClaude($, `Use the board skill to make a new blank Draftboard board. (${why})`)
       return { text: 'Making your board…', isTextDisplayOnly: true as const }
